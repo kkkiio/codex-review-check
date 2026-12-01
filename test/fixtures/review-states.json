@@ -26,6 +26,12 @@
     "createdAt": "2026-08-31T10:01:00Z",
     "url": "https://github.com/example/project/pull/42#issuecomment-1"
   },
+  "cleanReceipt": {
+    "author": "chatgpt-codex-connector[bot]",
+    "body": "<!-- codex-review-receipt:v1 -->\n\nCodex Review: Didn't find any major issues. :+1:\n\n**Reviewed commit:** `aaaaaaaaaa`",
+    "createdAt": "2026-08-31T10:01:00Z",
+    "url": "https://github.com/example/project/pull/42#issuecomment-3"
+  },
   "mismatchedCleanComment": {
     "author": "chatgpt-codex-connector",
     "body": "Codex Review: Didn't find any major issues.\n\n**Reviewed commit:** `bbbbbbbbbb`",

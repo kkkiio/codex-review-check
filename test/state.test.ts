@@ -16,6 +16,7 @@ interface Fixtures {
   cleanReaction: ReactionRecord;
   staleCleanReaction: ReactionRecord;
   cleanComment: IssueCommentRecord;
+  cleanReceipt: IssueCommentRecord;
   mismatchedCleanComment: IssueCommentRecord;
   summaryRunning: IssueCommentRecord;
   summaryCompleted: IssueCommentRecord;
@@ -134,9 +135,11 @@ test("strict mode requires a current-HEAD LGTM", () => {
   assert.equal(approved.phase, "awaiting-lgtm");
   assert.equal(approved.signal, "review:approved");
 
-  const clean = strictEvaluate({ ...fixtures.base, issueComments: [fixtures.cleanComment] });
-  assert.equal(clean.phase, "terminal");
-  assert.equal(clean.signal, "clean-comment");
+  for (const comment of [fixtures.cleanComment, fixtures.cleanReceipt]) {
+    const clean = strictEvaluate({ ...fixtures.base, issueComments: [comment] });
+    assert.equal(clean.phase, "terminal");
+    assert.equal(clean.signal, "clean-comment");
+  }
 
   const cleanReaction = strictEvaluate({ ...fixtures.base, reactions: [fixtures.cleanReaction] });
   assert.equal(cleanReaction.phase, "terminal");
