@@ -10,7 +10,11 @@ const SUMMARY_MARKER = "<!-- codex-pull-request-review-summary -->";
 const REVIEW_REQUEST = /@codex[ \t]+review\b/iu;
 
 export function parseCodexIssueComment(comment: IssueCommentRecord): IssueCommentSignal {
-  const body = comment.body.trim().replace(/\r\n?/g, "\n");
+  const body = comment.body
+    .trim()
+    .replace(/\r\n?/g, "\n")
+    .replace(/^<!-- codex-review-receipt:v1 -->[ \t]*\n/u, "")
+    .trimStart();
   const firstLine = body.split("\n", 1)[0] ?? "";
   const codexHeadingOffset = firstLine.indexOf("Codex Review");
   const headingPrefix = codexHeadingOffset >= 0 ? firstLine.slice(0, codexHeadingOffset) : "";
